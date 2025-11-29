@@ -14,19 +14,24 @@
   "use strict";
 
   // 配置选项
+  // 使用更简单高效的选择器：直接通过类名查找危险按钮
+  // 这种方法不依赖于具体的DOM层级路径，更具有鲁棒性和可维护性
   const DELETE_BUTTON_SELECTOR =
-    "body > div:nth-child(6) > div > div:nth-child(2) > div > div.ds-modal-content__footer > div > button.ds-atom-button.ds-basic-button.ds-basic-button--danger";
+    "div.ds-modal-content__footer button.ds-atom-button.ds-basic-button.ds-basic-button--danger";
 
   /**
    * 查找并点击删除确认按钮
    */
   function findAndClickDeleteButton() {
     const deleteButton = document.querySelector(DELETE_BUTTON_SELECTOR);
+
     if (deleteButton && !deleteButton.disabled) {
       console.log("找到删除确认按钮，正在点击...");
       deleteButton.click();
       return true;
     }
+
+    console.log("未找到可用的删除确认按钮");
     return false;
   }
 
