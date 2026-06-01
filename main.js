@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DeepSeek Fast Delete
 // @namespace    http://tampermonkey.net/
-// @version      2025-11-29
+// @version      2026-06-01
 // @description  DeepSeek 快速删除
 // @author       github.com/jerryshell
 // @match        https://chat.deepseek.com/*
@@ -16,8 +16,7 @@
   // 配置选项
   // 使用更简单高效的选择器：直接通过类名查找危险按钮
   // 这种方法不依赖于具体的DOM层级路径，更具有鲁棒性和可维护性
-  const DELETE_BUTTON_SELECTOR =
-    "div.ds-modal-content__footer button.ds-atom-button.ds-basic-button.ds-basic-button--danger";
+  const DELETE_BUTTON_SELECTOR = "body > div.ds-theme.ds-modal-wrapper > div > div.ds-modal-focus-lock > div > div.ds-modal-content__footer > div > div.ds-button.ds-button--error";
 
   /**
    * 查找并点击删除确认按钮
